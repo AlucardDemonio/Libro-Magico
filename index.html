@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Libro Mágico ✨</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#1a1a2e;
+color:white;
+font-family:'Segoe UI',cursive;
+overflow:hidden;
+}
+
+/* libro */
+#libro{
+width:300px;
+height:200px;
+background:#3a0ca3;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,255,255,0.2);
+transition:0.5s;
+}
+
+/* página */
+.pagina{
+display:none;
+animation:fade 1s;
+}
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* magia */
+.magia{
+position:absolute;
+font-size:25px;
+animation:flotar 2s forwards;
+}
+@keyframes flotar{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100px);opacity:0;}
+}
+
+/* luz */
+.luz{
+position:absolute;
+width:200px;
+height:200px;
+background:radial-gradient(circle, rgba(255,255,200,0.6), transparent);
+border-radius:50%;
+animation:brillo 1s forwards;
+}
+@keyframes brillo{
+from{opacity:0}
+to{opacity:1}
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#7209b7;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="libro" onclick="abrirLibro()">
+Abrir libro mágico ✨
+</div>
+
+<div id="contenido" style="display:none; text-align:center;">
+
+<div id="p1" class="pagina">
+Este libro solo responde a quien conoce la magia... 🧙‍♂️<br>
+<button onclick="escuchar('lumos')">Di: Lumos ✨</button>
+</div>
+
+<div id="p2" class="pagina">
+Interesante... parece que funciona 🔮<br>
+<button onclick="escuchar('alohomora')">Di: Alohomora 🗝</button>
+</div>
+
+<div id="p3" class="pagina">
+Pocas personas llegan hasta aquí...<br>
+<button onclick="escuchar('patronum')">Di: Patronum 🦌</button>
+</div>
+
+<div id="final" class="pagina">
+🎀 Feliz cumpleaños 🎀<br><br>
+Este pequeño libro… solo era un pretexto<br>
+para desearle algo especial ✨<br><br>
+Señorita Monse 💖
+</div>
+
+</div>
+
+<script>
+
+function abrirLibro(){
+document.getElementById("libro").style.display="none";
+document.getElementById("contenido").style.display="block";
+mostrar("p1");
+}
+
+function mostrar(id){
+document.querySelectorAll(".pagina").forEach(p=>p.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+/* 🎤 VOZ */
+function escuchar(palabra){
+
+let SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if(!SpeechRecognition){
+alert("Tu navegador no soporta reconocimiento de voz 😢");
+avanzar(palabra);
+return;
+}
+
+let recognition = new SpeechRecognition();
+recognition.lang = "es-ES";
+
+recognition.start();
+
+recognition.onresult = function(event){
+let texto = event.results[0][0].transcript.toLowerCase();
+
+if(texto.includes(palabra)){
+efectoMagia();
+avanzar(palabra);
+}else{
+alert("Intenta decir el hechizo correcto 😏");
+}
+};
+
+recognition.onerror = function(){
+avanzar(palabra);
+};
+}
+
+/* magia */
+function efectoMagia(){
+for(let i=0;i<10;i++){
+let m=document.createElement("div");
+m.className="magia";
+m.innerText=["✨","💫","🌟"][Math.floor(Math.random()*3)];
+m.style.left=Math.random()*100+"vw";
+m.style.top="60%";
+document.body.appendChild(m);
+setTimeout(()=>m.remove(),2000);
+}
+
+/* luz */
+let luz=document.createElement("div");
+luz.className="luz";
+luz.style.top="50%";
+luz.style.left="50%";
+document.body.appendChild(luz);
+setTimeout(()=>luz.remove(),1000);
+}
+
+/* avanzar */
+function avanzar(p){
+
+if(p==="lumos") mostrar("p2");
+else if(p==="alohomora") mostrar("p3");
+else mostrar("final");
+
+}
+
+</script>
+
+</body>
+</html>
